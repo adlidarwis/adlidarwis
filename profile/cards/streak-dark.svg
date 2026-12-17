@@ -151,8 +151,8 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <rect x="130.6" y="138.6" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop114 d15"/>
 <rect x="130.6" y="161.3" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d16"/>
 <rect x="130.6" y="183.9" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d17"/>
-<rect x="130.6" y="206.6" width="18.6" height="18.6" rx="3.5" fill="#5A0D12" class="pop113 d18"/>
-<rect x="130.6" y="229.2" width="18.6" height="18.6" rx="3.5" fill="#E1141A" class="pop113 d19"/>
+<rect x="130.6" y="206.6" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d18"/>
+<rect x="130.6" y="229.2" width="18.6" height="18.6" rx="3.5" fill="#FF5A5E" class="pop113 d19"/>
 <rect x="130.6" y="251.8" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d20"/>
 <rect x="153.2" y="116" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop114 d15"/>
 <rect x="153.2" y="138.6" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d16"/>
@@ -167,9 +167,9 @@ text{font-family:JBM,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 <rect x="175.8" y="183.9" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d18"/>
 <rect x="175.8" y="206.6" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d19"/>
 <rect x="175.8" y="229.2" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d20"/>
-<rect x="175.8" y="251.8" width="18.6" height="18.6" rx="3.5" fill="#5A0D12" class="pop112 d21"/>
+<rect x="175.8" y="251.8" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop112 d21"/>
 <text x="198.5" y="100" font-size="15" fill="#A98F8B">Feb</text>
-<rect x="198.5" y="116" width="18.6" height="18.6" rx="3.5" fill="#9A1218" class="pop114 d16"/>
+<rect x="198.5" y="116" width="18.6" height="18.6" rx="3.5" fill="#E1141A" class="pop114 d16"/>
 <rect x="198.5" y="138.6" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d17"/>
 <rect x="198.5" y="161.3" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d18"/>
 <rect x="198.5" y="183.9" width="18.6" height="18.6" rx="3.5" fill="#24100F" class="pop113 d19"/>

@@ -343,14 +343,22 @@ function header(t) {
   }
 
   // Name on a contribution-graph grid.
-  const gx0 = 430, gw = 810, COLS = 52;
+  const gx0 = 430, gw = 810, gh = 218;
   c.add(c.label(USER, '/ README.md', gx0, 70, 0.1));
   const glyphs = [...String(config.name).toUpperCase().slice(0, 8)].map((ch) => PIXEL[ch] ?? PIXEL[' ']);
   const fontCols = glyphs.reduce((s, g) => s + g[0].length, 0) + Math.max(0, glyphs.length - 1);
-  const scale = fontCols * 2 <= COLS ? 2 : 1;
-  const ROWS = 7 * scale;
-  const pitchN = gw / COLS, cellN = pitchN * 0.8;
-  const gy0 = 92 + (14 * pitchN - ROWS * pitchN) / 2;
+  // Pick the letter size (1 or 2 squares per font pixel) that draws the name biggest; the grid is
+  // at least 52 columns wide, like a year of contributions, and widens for longer names.
+  const layout = (s) => {
+    const cols = Math.max(52, fontCols * s + 2);
+    const pitch = Math.min(gw / cols, gh / (7 * s));
+    return { s, cols, pitch, size: pitch * s };
+  };
+  const best = [layout(2), layout(1)].sort((p, q) => q.size - p.size)[0];
+  const scale = best.s, COLS = best.cols, ROWS = 7 * scale;
+  const pitchN = best.pitch, cellN = pitchN * 0.8;
+  const gw2 = COLS * pitchN;
+  const gy0 = 92 + (gh - ROWS * pitchN) / 2;
   const offset = Math.floor((COLS - fontCols * scale) / 2);
   const colMap = []; // font column -> [glyph, column in glyph] or null for gaps
   glyphs.forEach((g, gi) => {
@@ -373,9 +381,9 @@ function header(t) {
       const on = isOn(r, col);
       const q = rn();
       const lvl = q < 0.42 ? 0 : q < 0.66 ? 1 : q < 0.82 ? 2 : q < 0.94 ? 3 : 4;
-      const at = 0.15 + col * 0.022 + rn() * 0.25;
+      const at = 0.15 + (col / COLS) * 1.15 + rn() * 0.25;
       last = Math.max(last, at + K);
-      const rect = `x="${f(x)}" y="${f(y)}" width="${f(cellN)}" height="${f(cellN)}" rx="2.6"`;
+      const rect = `x="${f(x)}" y="${f(y)}" width="${f(cellN)}" height="${f(cellN)}" rx="${f(cellN * 0.2)}"`;
       const until = c.clear(col / COLS);
       c.add(`<rect ${rect} fill="${on ? t.lit : t.squares[0]}" class="${on ? c.anim('lit', at, until, { bump: K }) : c.anim('pop', at, until)}"/>`);
       c.add(`<rect ${rect} fill="${t.squares[lvl]}" opacity="0" class="${c.anim('ofade', at, at + K)}"/>`);
@@ -388,7 +396,7 @@ function header(t) {
     `<linearGradient id="sw" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${t.mode === 'dark' ? 0.7 : 0.55}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`,
     `<clipPath id="nc">${clip.join('')}</clipPath>`,
   );
-  c.add(`<g clip-path="url(#nc)"><rect x="${gx0 - sw}" y="${f(gy0)}" width="${sw}" height="${f(ROWS * pitchN)}" fill="url(#sw)" opacity="0" class="${c.anim('sweep', tSweep, tSweep + 1.5, { dx: gw + sw, dur: 1.4 })}"/></g>`);
+  c.add(`<g clip-path="url(#nc)"><rect x="${gx0 - sw}" y="${f(gy0)}" width="${sw}" height="${f(ROWS * pitchN)}" fill="url(#sw)" opacity="0" class="${c.anim('sweep', tSweep, tSweep + 1.5, { dx: Math.round(gw2 + sw), dur: 1.4 })}"/></g>`);
 
   c.add(c.text(gx0, 356, config.role, { size: 26, weight: 700, cls: c.anim('fade', 2.4, c.clear(0.5)) }));
   c.add(c.text(gx0, 392, `${config.location} · github.com/${USER}`, { size: 20, fill: t.muted, cls: c.anim('fade', 2.7, c.clear(0.55)) }));
