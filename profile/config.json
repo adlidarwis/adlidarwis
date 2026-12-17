@@ -1,0 +1,106 @@
+{
+  "username": "adlidarwis",
+  "name": "ADLI",
+  "fullName": "Muhamad Adli",
+  "role": "Android, Web & Front-End Developer",
+  "location": "Jakarta, Indonesia",
+
+  "photo": {
+    "file": "avatar.jpg",
+    "crop": { "x": 0.265, "y": 0.185, "size": 0.42 },
+    "mask": { "type": "ellipse", "cx": 0.5, "cy": 0.52, "rx": 0.44, "ry": 0.5 },
+    "localContrast": true,
+    "gamma": 1.0
+  },
+
+  "about": [
+    { "message": "Informatics student @ Politeknik Negeri Jakarta", "date": "today" },
+    { "message": "learning Flutter & Dart for cross-platform apps", "date": "2026" },
+    { "message": "shipped Android apps in Kotlin: STORY GO, Pisangin, Habit App", "date": "2025" },
+    { "message": "Bangkit Academy capstone with team C23-PS404", "date": "2023" },
+    { "message": "init: first commit on GitHub", "date": "2022" }
+  ],
+
+  "stack": [
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "Java", "icon": "java" },
+    { "name": "Android", "icon": "android" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "React", "icon": "react" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "Python", "icon": "python" },
+    { "name": "HTML", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Firebase", "icon": "firebase" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Figma", "icon": "figma" }
+  ],
+
+  "projects": [
+    {
+      "name": "STORY GO",
+      "repo": "Submission-Aplikasi-StoryAPP2--STORYGO-",
+      "description": "Android app for sharing stories with photos.",
+      "language": "Kotlin",
+      "tags": ["android", "mobile"]
+    },
+    {
+      "name": "Pisangin",
+      "repo": "Pisangin_APP",
+      "description": "Android shopping app with product details and a cart.",
+      "language": "Kotlin",
+      "tags": ["android", "e-commerce"]
+    },
+    {
+      "name": "PERCETAKAN-WEB",
+      "repo": "PERCETAKAN-WEB",
+      "description": "Website for a print shop, with a Go backend.",
+      "language": "HTML",
+      "tags": ["web", "go"]
+    },
+    {
+      "name": "Bangkit Capstone",
+      "repo": "Bangkit-capstone-CH2-PS404",
+      "description": "Bangkit Academy 2023 capstone, built with ML and cloud teammates.",
+      "language": "Kotlin",
+      "tags": ["android", "team"]
+    }
+  ],
+
+  "links": [
+    { "label": "Instagram", "icon": "instagram", "url": "https://www.instagram.com/adlidarwis_/" },
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/adlidarwis" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/muhamad-adli-1ba8b726b/" },
+    { "label": "Email", "icon": "email", "url": "mailto:muhammadadli180603@gmail.com" }
+  ],
+
+  "languages": {
+    "max": 5,
+    "ignore": ["CMake", "C++", "C", "Swift", "Objective-C"]
+  },
+
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "face": ["#F6C4BC", "#F2A196", "#EE7F73", "#E85A52", "#E1141A", "#AE0E13", "#73070B"],
+      "series": ["#E1141A", "#9A0B10", "#F08A80", "#F7C6BF", "#7A5E5A", "#C9A79F"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "face": ["#3D1214", "#651216", "#931419", "#C0161C", "#E1141A", "#FF5A5E", "#FF9C9C"],
+      "series": ["#E1141A", "#FF5A5E", "#9A1218", "#5A0D12", "#A98F8B", "#6B5350"]
+    }
+  }
+}
