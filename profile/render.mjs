@@ -284,7 +284,7 @@ class Card {
 
 // ---------- photo -> 40x40 grid ----------
 async function faceGrid() {
-  const N = 40;
+  const N = clamp(Math.round(config.photo?.grid ?? 40), 16, 64);
   const p = config.photo ?? {};
   // source "github": use the profile picture fetch.mjs downloaded; otherwise (or if it is missing) the file in profile/.
   const fromGithub = path.join(HERE, 'data', 'avatar');
@@ -344,7 +344,7 @@ function header(t) {
   c.add(c.frame());
 
   // Photo as a 40x40 grid of squares.
-  const N = 40, pitch = 8.6, cell = 7.2, fx = 38, fy = 38;
+  const N = FACE.light.length, pitch = 344 / N, cell = pitch * 0.84, fx = 38, fy = 38;
   const rf = rng(`face:${USER}`);
   // Vignette: squares near the edge of the mask fade toward the lightest shade, so a busy background
   // doesn't compete with the person in the middle. 0 turns it off.
@@ -359,9 +359,9 @@ function header(t) {
     for (let j = 0; j < N; j++) {
       const v = FACE[t.mode][i][j];
       const fill = v < 0 ? t.squares[0] : t.face[Math.min(6, Math.floor((t.mode === 'dark' ? v : 1 - v) * fade(i, j) * 7))];
-      const dist = Math.hypot(i - 19.5, j - 19.5) / 27.6;
+      const dist = Math.hypot(i - (N - 1) / 2, j - (N - 1) / 2) / (N * 0.69);
       const at = 0.1 + dist * 1.2 + rf() * 0.18;
-      c.add(`<rect x="${f(fx + j * pitch)}" y="${f(fy + i * pitch)}" width="${cell}" height="${cell}" rx="1.6" fill="${fill}" class="${c.anim('pop', at, c.clear(dist))}"/>`);
+      c.add(`<rect x="${f(fx + j * pitch)}" y="${f(fy + i * pitch)}" width="${f(cell)}" height="${f(cell)}" rx="${f(cell * 0.22)}" fill="${fill}" class="${c.anim('pop', at, c.clear(dist))}"/>`);
     }
   }
 
