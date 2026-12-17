@@ -38,6 +38,7 @@ const { user } = await gql(
     user(login: $login) {
       login
       name
+      avatarUrl(size: 460)
       followers { totalCount }
       pullRequests { totalCount }
       issues { totalCount }
@@ -130,6 +131,17 @@ const out = {
 
 await mkdir(path.join(HERE, 'data'), { recursive: true });
 await writeFile(path.join(HERE, 'data', 'github.json'), JSON.stringify(out, null, 2) + '\n');
+
+// The header photo follows the GitHub profile picture: download the current one every run.
+if ((config.photo?.source ?? 'github') === 'github' && user.avatarUrl) {
+  const res = await fetch(user.avatarUrl);
+  if (res.ok) {
+    await writeFile(path.join(HERE, 'data', 'avatar'), Buffer.from(await res.arrayBuffer()));
+    console.log('Downloaded the current GitHub profile picture.');
+  } else {
+    console.warn(`Could not download the profile picture (${res.status}); the header keeps profile/${config.photo?.file ?? 'avatar.jpg'}.`);
+  }
+}
 const s = out.stats;
 console.log(
   `Fetched ${out.login}: ${s.commits} commits, ${s.prs} PRs, ${s.issues} issues, ${s.stars} stars, ${s.repos} repos, ` +

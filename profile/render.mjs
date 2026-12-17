@@ -286,10 +286,13 @@ class Card {
 async function faceGrid() {
   const N = 40;
   const p = config.photo ?? {};
-  const file = path.join(HERE, p.file ?? 'avatar.jpg');
+  // source "github": use the profile picture fetch.mjs downloaded; otherwise (or if it is missing) the file in profile/.
+  const fromGithub = path.join(HERE, 'data', 'avatar');
+  const file = (p.source ?? 'github') === 'github' && existsSync(fromGithub) ? fromGithub : path.join(HERE, p.file ?? 'avatar.jpg');
   if (!existsSync(file)) {
     console.warn(`No photo at ${file}: the header shows an empty grid.`);
-    return Array.from({ length: N }, () => Array(N).fill(-1));
+    const empty = Array.from({ length: N }, () => Array(N).fill(-1));
+    return { light: empty, dark: empty };
   }
   const img = sharp(file).rotate();
   const { width: W, height: H } = await sharp(await img.toBuffer()).metadata();
@@ -311,15 +314,26 @@ async function faceGrid() {
     const u = (j + 0.5) / N, v = (i + 0.5) / N;
     return ((u - m.cx) / m.rx) ** 2 + ((v - m.cy) / m.ry) ** 2 <= 1;
   };
-  const vals = [];
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (inside(i, j)) vals.push(px[(i * N + j) * info.channels]);
-  vals.sort((a, b) => a - b);
-  const lo = vals[Math.floor(vals.length * 0.04)] ?? 0;
-  const hi = vals[Math.floor(vals.length * 0.96)] ?? 255;
-  const g = p.gamma ?? 1;
-  return Array.from({ length: N }, (_, i) =>
-    Array.from({ length: N }, (_, j) => (inside(i, j) ? clamp((px[(i * N + j) * info.channels] - lo) / Math.max(1, hi - lo), 0, 1) ** g : -1)),
-  );
+  // Brightness range. Light mode draws the dark parts (hair, glasses), so it uses the whole photo.
+  // Dark mode draws the bright parts (skin), so with a vignette it takes the range from the middle
+  // (the person), not from a bright background at the edges.
+  const core = (i, j) => {
+    if (!p.vignette || m.type !== 'ellipse') return inside(i, j);
+    const r = Math.hypot(((j + 0.5) / N - m.cx) / m.rx, ((i + 0.5) / N - m.cy) / m.ry);
+    return r <= 1 - p.vignette;
+  };
+  const grid = (use) => {
+    const vals = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (use(i, j)) vals.push(px[(i * N + j) * info.channels]);
+    vals.sort((a, b) => a - b);
+    const lo = vals[Math.floor(vals.length * 0.04)] ?? 0;
+    const hi = vals[Math.floor(vals.length * 0.96)] ?? 255;
+    const g = p.gamma ?? 1;
+    return Array.from({ length: N }, (_, i) =>
+      Array.from({ length: N }, (_, j) => (inside(i, j) ? clamp((px[(i * N + j) * info.channels] - lo) / Math.max(1, hi - lo), 0, 1) ** g : -1)),
+    );
+  };
+  return { light: grid(inside), dark: grid(core) };
 }
 const FACE = await faceGrid();
 
@@ -332,10 +346,19 @@ function header(t) {
   // Photo as a 40x40 grid of squares.
   const N = 40, pitch = 8.6, cell = 7.2, fx = 38, fy = 38;
   const rf = rng(`face:${USER}`);
+  // Vignette: squares near the edge of the mask fade toward the lightest shade, so a busy background
+  // doesn't compete with the person in the middle. 0 turns it off.
+  const vig = config.photo?.vignette ?? 0;
+  const m = config.photo?.mask ?? {};
+  const fade = (i, j) => {
+    if (!vig || m.type !== 'ellipse') return 1;
+    const r = Math.hypot(((j + 0.5) / N - m.cx) / m.rx, ((i + 0.5) / N - m.cy) / m.ry);
+    return clamp((1 - r) / vig, 0, 1);
+  };
   for (let i = 0; i < N; i++) {
     for (let j = 0; j < N; j++) {
-      const v = FACE[i][j];
-      const fill = v < 0 ? t.squares[0] : t.face[Math.min(6, Math.floor((t.mode === 'dark' ? v : 1 - v) * 7))];
+      const v = FACE[t.mode][i][j];
+      const fill = v < 0 ? t.squares[0] : t.face[Math.min(6, Math.floor((t.mode === 'dark' ? v : 1 - v) * fade(i, j) * 7))];
       const dist = Math.hypot(i - 19.5, j - 19.5) / 27.6;
       const at = 0.1 + dist * 1.2 + rf() * 0.18;
       c.add(`<rect x="${f(fx + j * pitch)}" y="${f(fy + i * pitch)}" width="${cell}" height="${cell}" rx="1.6" fill="${fill}" class="${c.anim('pop', at, c.clear(dist))}"/>`);
